@@ -3,6 +3,8 @@ export interface PrinterConfig {
   productId: number;
   pageWidth: number;
   pageLength: number;
+  marginLeft: number;
+  contentWidth: number;
 }
 
 export interface LabelField {
@@ -13,10 +15,21 @@ export interface LabelField {
   text: string;
 }
 
-export interface MealLabel {
-  tray: string;
-  patient: string;
-  meal: string;
+export interface OrderItem {
+  category: string;
+  description: string;
+}
+
+export interface OrderLabel {
+  orderNumber: string;
+  status: string;
+  patientName: string;
+  room: string;
+  mealType: string;
+  coverage: string;
+  dietType: string;
+  payment: string;
+  items: OrderItem[];
   notes?: string;
-  time: string;
+  createdAt: string;
 }

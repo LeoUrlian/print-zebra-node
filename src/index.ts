@@ -1,17 +1,31 @@
 import { PRINTER_CONFIG } from './config/printer.config';
-import { buildMealLabelZpl } from './helpers/zpl.helper';
+import { buildOrderLabelZpl } from './helpers/zpl.helper';
 import { sendToPrinter } from './services/printer.service';
-import { MealLabel } from './types/printer.types';
+import { OrderLabel } from './types/printer.types';
 
-const label: MealLabel = {
-  tray: '204-A',
-  patient: 'Joao Silva',
-  meal: 'Arroz, feijao, bife e salada',
-  notes: 'Sem sal',
-  time: '12:00',
+const order: OrderLabel = {
+  orderNumber: '162',
+  status: 'Aguardando',
+  patientName: 'Renata da Silva Martins',
+  room: 'Internacao 1 Andar - A 122',
+  mealType: 'Acompanhante',
+  coverage: 'Nao',
+  dietType: 'Dieta Geral',
+  payment: 'Pendente',
+  items: [
+    { category: 'Salada', description: 'Prato teste' },
+    { category: 'Sopa', description: 'Prato teste' },
+    { category: 'Prato Principal', description: 'Prato teste' },
+    { category: 'Acompanhamento', description: 'Caldo de feijao' },
+    { category: 'Guarnicao', description: 'Ervilha torta alho e oleo' },
+    { category: 'Bebida', description: 'Suco de manga' },
+    { category: 'Sobremesa', description: 'Gelatina' },
+  ],
+  notes: 'teste',
+  createdAt: '25/07/2025 - 15:00',
 };
 
-const zpl = buildMealLabelZpl(label, PRINTER_CONFIG);
+const zpl = buildOrderLabelZpl(order, PRINTER_CONFIG);
 
 console.log('ZPL gerado:\n', zpl);
 
